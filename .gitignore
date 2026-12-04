@@ -7,3 +7,7 @@ aoc-env
 target
 aoc_to_sql.py
 aoc_leaderboard.db
+.gemini/
+*.toml
+*.yml
+gha-creds-*.json

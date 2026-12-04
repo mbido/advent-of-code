@@ -28,13 +28,6 @@ res = 0
 # [.###.#] (0,1,2,3,4) (0,3,4) (0,1,2,4,5) (1,2) {10,11,11,5,10,5}"""
 
 
-def parsing(set_string):
-    res = eval(set_string)
-    if type(res) == int:
-        return [res]
-    return list(res)
-
-
 def taking(sets_taken, template_machine):
     real_machine = [0] * len(template_machine)
     for s in sets_taken:
@@ -48,7 +41,10 @@ def taking(sets_taken, template_machine):
 # data = as_grid(data)
 for l in data.split("\n"):
     machine = eval(l.split(" ")[0].replace(".", "0,").replace("#", "1,"))
-    sets = [parsing(elt) for elt in re.findall(r"\([\d,]+\)", l)]
+    sets = [
+        eval(elt.replace("(", "[").replace(")", "]"))
+        for elt in re.findall(r"\([\d,]+\)", l)
+    ]
     # print(machine, sets)
 
     found = False
@@ -89,7 +85,10 @@ def solver(sets: List[List[int]], machine: List[int]):
 res = 0
 for l in data.split("\n"):
     machine = eval(l.split(" ")[-1].replace("{", "[").replace("}", "]"))
-    sets = [parsing(elt) for elt in re.findall(r"\([\d,]+\)", l)]
+    sets = [
+        eval(elt.replace("(", "[").replace(")", "]"))
+        for elt in re.findall(r"\([\d,]+\)", l)
+    ]
     # print(machine, sets)
     res += solver(sets, machine)
 

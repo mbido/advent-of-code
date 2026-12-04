@@ -20,7 +20,7 @@ from bisect import bisect_left, bisect_right
 from functools import reduce, cmp_to_key
 import matplotlib.pyplot as plt
 from pathlib import Path
-from collections import deque
+from collections import deque, Counter
 from typing import List, Tuple, Dict, Any, Union, Callable, Optional, Generator
 import pulp  # LpProblem, LpMinimize, LpVariable, lpSum, value, LpStatus, PULP_CBC_CMD
 
@@ -33,14 +33,15 @@ sys.setrecursionlimit(100000000)
 adj4 = [(-1, 0), (0, 1), (1, 0), (0, -1)]
 adj8 = [(-1, 0), (0, 1), (1, 0), (0, -1), (-1, -1), (-1, 1), (1, 1), (1, -1)]
 alpha = "abcdefghijklmnopqrstuvwxyz"
-alphA = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 Alpha = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+# alphanum = alpha + "".join(range(10))
+# Alphanum = Alpha + "".join(range(10))
+# ALPHAnum = ALPHA + "".join(range(10))
 
 # ==============================================================================
 # GRAPHS (IGRAPH)
 # ==============================================================================
-
 
 # g.union(g2) <=> g |= g2
 # g.intersection(g2) <=> g and g2
@@ -57,6 +58,7 @@ ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 # g.distances(source, target, weights=...)
 # g.get_shortest_paths(v, to=..., weights=..., output="vpath")
 # g.get_all_shortest_paths(v, to=..., weights=..., output="vpath")
+# g.get_all_simple_paths(v, to=...)
 # g.simplify()
 # g.spanning_tree(weights=...)
 # g.degree(u, mod="...") -> mod in {"in", "out"}
@@ -94,9 +96,9 @@ def get_path_weight(g: ig.Graph, vList: List[Any]) -> int:
 # ==============================================================================
 
 
-def as_lines(data: str) -> List[str]:
+def as_lines(string: str) -> List[str]:
     """Sépare une chaîne de caractères par sauts de ligne."""
-    return data.split("\n")
+    return string.split("\n")
 
 
 def int_lines(string: str) -> List[int]:
@@ -181,7 +183,7 @@ def print_grid(grid: List[List[Any]]) -> None:
         for c in r:
             print(c, end="")
         print()
-    print()
+    # print()
 
 
 def in_grid(pos: Tuple[int, int], grid: List[List[Any]]) -> bool:

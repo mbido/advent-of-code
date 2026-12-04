@@ -59,6 +59,7 @@ def jol(n, s, current):
 
 def jol2(s):
     sl = [int(elt) for elt in list(s)]
+
     start = 0
     res = 0
 
