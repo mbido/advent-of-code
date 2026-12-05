@@ -8,22 +8,33 @@ YEAR = 2026
 DAY = 5
 
 data = aoct.get_input(YEAR, DAY)
+buttons = [b[1:-1] for b in data.split()]
 
-res = 0
+def apply_button(screen: str, b: str) -> str:
+    if b == "oct":
+        return f"{int(screen):o}"
+    if b == "bksp":
+        return screen[:-1] or "0"
+    if b[0] == "*":
+        return str(int(screen) * int(b[1:]))
+    if b[0] == "/":
+        return str(int(screen) // int(b[1:]))
+    if "->" in b:
+        return screen.replace(*b.split("->"))
+    return b if screen == "0" else screen + b
 
-# graphs
-# node_patern = r'[a-z]{2}'
-# V = list(set(re.findall(node_patern, data)))
-# V_T = {V[i] : i for i in range(len(V))}
-# # Not weighted
-# edges = [(V_T[a], V_T[b]) for a, b in re.findall(r'(node_patern)\-(node_patern)', data)]
-# G = ig.Graph(edges=edges, directed=False)
-# # Weighted
-# edges = [(V_T[a], V_T[b], int(c)) for a, b, c in re.findall(r'(node_patern)\-(node_patern)\-(\d+)', data)]
-# G = ig.Graph(edges=[(s,t) for s,t,_ in edges], directed=False, edge_attrs={"weight": [w for _,_,w in edges]})
+poss = {"0"}
+for _ in range(3):
+    poss |= {apply_button(s, b) for s in poss for b in buttons}
+print(sum(map(int, poss)))
 
-#data = as_grid(data)
-for l in data.split("\n"):
-    l = nums(l)
-
-print(res)
+seen = {"0"}
+queue = deque(["0"])
+while queue:
+    screen = queue.popleft()
+    for b in buttons:
+        nxt = apply_button(screen, b)
+        if len(nxt) <= 4 and nxt not in seen:
+            seen.add(nxt)
+            queue.append(nxt)
+print(sum(map(int, seen)))
